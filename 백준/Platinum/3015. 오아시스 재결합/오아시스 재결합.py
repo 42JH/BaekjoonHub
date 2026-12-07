@@ -1,18 +1,18 @@
 import sys
-input = sys.stdin.readline
 
-n = int(input())
+data = sys.stdin.buffer.read().split()
+n = int(data[0])
 stack = []
 ans = 0
-for _ in range(n):
-	h = int(input())
-	cnt = 1
+for i in range(1, n + 1):
+	h = int(data[i])
+	same = 1
 	while stack and stack[-1][0] <= h:
-		ans += stack[-1][1]
-		if stack[-1][0] == h:
-			cnt += stack[-1][1]
-		stack.pop()
+		top, cnt = stack.pop()
+		ans += cnt
+		if top == h:
+			same += cnt
 	if stack:
 		ans += 1
-	stack.append((h, cnt))
+	stack.append((h, same))
 print(ans)
